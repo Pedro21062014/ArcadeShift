@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ArcadeShift — Simulador Interativo R36S (640×480)</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0f172a;
+    --gold: #fbbf24;
+    --cyan: #22d3ee;
+    --cyan-dim: rgba(8, 145, 178, 0.35);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --ok: #34d399;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #131d31 0%, #06090f 70%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 14px 36px;
+    gap: 16px;
+  }
+  header { text-align: center; max-width: 720px; }
+  header h1 { font-size: 22px; letter-spacing: 0.04em; color: var(--text); }
+  header h1 span { color: var(--cyan); }
+  header p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+  }
+  .btn {
+    background: #142033; color: var(--text); border: 1px solid #293c58;
+    padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: 0.15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .btn.active { background: rgba(34,211,238,0.16); border-color: var(--cyan); color: var(--cyan); }
+  .btn.tf2-on { background: rgba(52,211,153,0.16); border-color: var(--ok); color: var(--ok); }
+
+  /* Handheld Frame */
+  .handheld {
+    background: linear-gradient(160deg, #1f2937 0%, #111827 65%, #0b0f17 100%);
+    border: 2px solid #334155;
+    border-radius: 26px;
+    padding: 18px 18px 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    max-width: 100%;
+  }
+  .bezel {
+    background: #000;
+    border-radius: 12px;
+    padding: 10px;
+    border: 2px solid #1e293b;
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.9);
+  }
+  .screen {
+    width: min(640px, 84vw);
+    aspect-ratio: 4 / 3;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+  }
+  .streak {
+    position: absolute; top: 34px; left: 0; width: 52%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    box-shadow: 0 0 12px var(--gold);
+    z-index: 4;
+  }
+  .status-pill {
+    position: absolute; top: 12px; right: 14px; z-index: 8;
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(15,23,42,0.88); border: 1px solid var(--gold); color: var(--gold);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .status-pill.cyan { border-color: var(--cyan); color: var(--cyan); }
+  .status-pill.ok { border-color: var(--ok); color: var(--ok); background: rgba(6,78,59,0.75); }
+
+  /* System View */
+  .sys-view {
+    flex: 1; position: relative; padding: 54px 24px 44px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(95deg, #000 38%, rgba(8,22,42,0.88) 72%, rgba(14,116,144,0.35) 100%);
+  }
+  .sys-meta { font-size: 13px; color: #cbd5e1; letter-spacing: 0.03em; }
+  .sys-title { font-size: clamp(32px, 6.2vw, 52px); font-weight: 900; line-height: 0.96; text-transform: uppercase; margin-top: 8px; }
+  .sys-title .sub { display: block; color: var(--gold); font-size: 0.56em; letter-spacing: 0.06em; margin-top: 4px; }
+  .enter-pill {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
+    background: rgba(148,163,184,0.82); color: #0f172a; font-weight: 800; font-size: 14px;
+    padding: 5px 16px 5px 5px; border-radius: 999px; width: fit-content; cursor: pointer;
+  }
+  .enter-pill span.key {
+    background: #0f172a; color: #fff; width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 13px;
+  }
+  .sys-desc { font-size: 12px; color: #cbd5e1; max-width: 270px; line-height: 1.45; }
+  .sys-art {
+    position: absolute; right: 20px; bottom: 52px; width: 42%; height: 70%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .art-card {
+    width: 100%; height: 100%; border-radius: 16px;
+    border: 1px solid rgba(34,211,238,0.35);
+    background: radial-gradient(circle at 50% 35%, rgba(34,211,238,0.22), rgba(2,6,23,0.92));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 0 32px rgba(34,211,238,0.18);
+  }
+  .art-icon { font-size: 56px; filter: drop-shadow(0 0 18px rgba(34,211,238,0.5)); }
+  .art-badge { font-size: 11px; color: var(--cyan); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* Game List Vertical Scroll View */
+  .list-view {
+    flex: 1; display: grid; grid-template-columns: 48% 52%; gap: 12px;
+    padding: 50px 14px 42px; background: #060a10;
+  }
+  .list-header {
+    position: absolute; top: 10px; left: 16px; right: 16px; z-index: 6;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.04em;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .gamelist { display: flex; flex-direction: column; gap: 5px; overflow-y: auto; padding-right: 4px; }
+  .game-item {
+    padding: 6px 10px; border-radius: 6px; font-size: 13px; color: #cbd5e1;
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    border: 1px solid transparent; transition: 0.12s;
+  }
+  .game-item.selected {
+    background: var(--cyan-dim); border-color: var(--cyan); color: #fff; font-weight: 700;
+    box-shadow: 0 0 14px rgba(34,211,238,0.22);
+  }
+  .game-item .plat { font-size: 10px; color: var(--gold); font-weight: 700; }
+  .preview-pane { display: flex; flex-direction: column; gap: 8px; }
+  .preview-box {
+    flex: 1; border-radius: 10px; border: 2px solid rgba(34,211,238,0.6);
+    background: radial-gradient(circle at 50% 35%, #16304b, #050911);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 10px; text-align: center;
+  }
+  .preview-box .emoji { font-size: 46px; }
+  .preview-box .cover-title { font-size: 14px; font-weight: 800; margin-top: 6px; }
+  .preview-meta { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  /* Settings View */
+  .settings-view {
+    flex: 1; padding: 48px 18px 42px; background: linear-gradient(120deg, #070b12 45%, #0c1f30 100%);
+    display: flex; flex-direction: column; gap: 7px; overflow-y: auto;
+  }
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 12px; border-radius: 7px; font-size: 13px; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .setting-row.selected {
+    background: rgba(8,145,178,0.55); border-color: var(--cyan); font-weight: 700;
+  }
+  .slider-wrap { display: flex; align-items: center; gap: 8px; }
+  .bar { width: 110px; height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; border: 1px solid #64748b; }
+  .bar-fill { height: 100%; background: var(--cyan); }
+
+  /* Helpbar */
+  .helpbar {
+    height: 34px; background: rgba(7,12,20,0.95); border-top: 1px solid rgba(34,211,238,0.35);
+    display: flex; align-items: center; gap: 12px; padding: 0 12px; font-size: 11px; font-weight: 700;
+    z-index: 10;
+  }
+  .h-item { display: inline-flex; align-items: center; gap: 5px; }
+  .h-key {
+    width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--cyan);
+    display: grid; place-items: center; font-size: 10px; background: #142033;
+  }
+
+  /* Controls Deck */
+  .controls {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    padding: 4px 10px; gap: 12px; flex-wrap: wrap;
+  }
+  .dpad { display: grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); gap: 3px; }
+  .pad-btn {
+    background: #1f2937; border: 1px solid #475569; color: #e2e8f0; border-radius: 8px;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .pad-btn:active { background: var(--cyan); color: #000; }
+  .mid-btns { display: flex; gap: 8px; }
+  .pill-btn {
+    background: #1e293b; border: 1px solid #475569; color: #cbd5e1;
+    border-radius: 999px; padding: 6px 12px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .abxy { display: grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); gap: 3px; }
+  .round-btn {
+    border-radius: 50%; border: 1.5px solid #64748b; background: #0f172a; color: #f8fafc;
+    font-weight: 800; font-size: 12px; cursor: pointer;
+  }
+  .round-btn:active { background: var(--gold); color: #000; }
+  .hint { font-size: 11px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>ArcadeShift</span> — Simulador Interativo R36S (640×480)</h1>
+  <p>Use o D-Pad/teclado (setas, Enter=A, Esc=B, F=Favorito) ou alterne o cartão TF-2 abaixo.</p>
+</header>
+
+<div class="toolbar">
+  <button class="btn active" id="modeSystems" onclick="setMode('systems')">Consoles</button>
+  <button class="btn" id="modeList" onclick="setMode('list')">Lista Vertical (Imagens)</button>
+  <button class="btn" id="modeSettings" onclick="setMode('settings')">Configurações</button>
+  <button class="btn tf2-on" id="tf2Toggle" onclick="toggleTF2()">● Cartão TF-2: INSERIDO</button>
+</div>
+
+<div class="handheld">
+  <div class="bezel">
+    <div class="screen" id="screen"></div>
+  </div>
+  <div class="controls">
+    <div class="dpad">
+      <div></div><button class="pad-btn" onclick="press('up')">▲</button><div></div>
+      <button class="pad-btn" onclick="press('left')">◄</button><div class="pad-btn" style="opacity:.35;pointer-events:none"></div><button class="pad-btn" onclick="press('right')">►</button>
+      <div></div><button class="pad-btn" onclick="press('down')">▼</button><div></div>
+    </div>
+    <div class="mid-btns">
+      <button class="pill-btn" onclick="setMode('systems')">SELECT</button>
+      <button class="pill-btn" onclick="setMode('settings')">START</button>
+      <button class="pill-btn" style="border-color:var(--gold);color:var(--gold)" onclick="toast('Quick Save (FN+A)')">FN</button>
+    </div>
+    <div class="abxy">
+      <div></div><button class="round-btn" onclick="press('x')">X</button><div></div>
+      <button class="round-btn" onclick="press('y')">Y</button><div></div><button class="round-btn" style="border-color:var(--cyan)" onclick="press('a')">A</button>
+      <div></div><button class="round-btn" onclick="press('b')">B</button><div></div>
+    </div>
+  </div>
+  <div class="hint" id="toastMsg">Padrão Backup R36S.img · SELECT+START: Menu · FN+A: Save · FN+B: Load · R1+START: Cheats</div>
+</div>
+
+<script>
+const SYSTEMS_BASE = [
+  { id: 'all', name: 'ALL GAMES', sub: '40.818 JOGOS', meta: 'Todos os Consoles / Portáteis', desc: 'Biblioteca completa importada do Backup R36S.img (cubegm/allfiles.lst).', icon: '🎮', badge: '40.818 JOGOS' },
+  { id: 'mame', name: 'MAME 2003', sub: '28.203 ARCADE', meta: 'Coin Operated Cabinet', desc: 'Clássicos de fliperama: KOF 97/98, Metal Slug, Street Fighter.', icon: '🕹️', badge: '28.203 ROMS' },
+  { id: 'gba', name: 'GAME BOY', sub: 'ADVANCE', meta: '2001 · 32-bit Handheld', desc: 'Sucessor do GBC com 1.875 jogos catalogados no backup.', icon: '🟨', badge: '1.875 ROMS' },
+  { id: 'psx', name: 'PLAYSTATION', sub: 'PS1 · 32-BIT', meta: '1994 · Sony Console', desc: 'Tekken 3, Crash Bandicoot e clássicos de PS1.', icon: '💿', badge: '20 ROMS' },
+  { id: 'psp', name: 'SONY PSP', sub: 'PPSSPP', meta: '2004 · PlayStation Portable', desc: 'Otimizado para R36S original (RK3326 ARM64) com 1x/2x + Auto Frameskip.', icon: '⚔️', badge: 'PPSSPP READY' },
+  { id: 'tf2', name: 'TF-2', sub: 'GAMES CARD', meta: 'AUTO-DETECT · /dev/mmcblk1p1', desc: 'Cartão secundário detectado e montado automaticamente em /roms2.', icon: '💾', badge: '● TF-2 DETECTADO', isTf2: true },
+];
+
+const GAMES = [
+  { name: 'Tekken 3', plat: 'PS1', year: '1998', desc: 'Luta 3D clássica do PlayStation 1.', icon: '🥊', fav: true },
+  { name: 'KOF 98', plat: 'MAME', year: '1998', desc: 'Um dos melhores jogos de luta 2D de fliperama.', icon: '🔥', fav: false },
+  { name: 'Super Mario World', plat: 'SFC', year: '1990', desc: 'Aventura icônica de SNES importada do backup.', icon: '🍄', fav: false },
+  { name: 'Metal Slug X', plat: 'MAME', year: '1999', desc: 'Run and gun frenético com pixel art lendária.', icon: '🚀', fav: false },
+  { name: 'Pokemon Emerald', plat: 'GBA', year: '2004', desc: 'RPG clássico de Game Boy Advance.', icon: '🐉', fav: false },
+  { name: 'God of War: Chains', plat: 'PSP', year: '2008', desc: 'PPSSPP Standalone otimizado para RK3326.', icon: '⚔️', fav: true },
+  { name: 'Crash Bandicoot 3', plat: 'PS1', year: '1998', desc: 'Plataforma 3D clássica rodando em 640×480.', icon: '🦊', fav: false },
+  { name: 'Sonic the Hedgehog 2', plat: 'MD', year: '1992', desc: 'Velocidade pura no Mega Drive.', icon: '💨', fav: false },
+];
+
+const SETTINGS = [
+  { name: 'Volume do Sistema', pct: 49, val: '49%' },
+  { name: 'Brilho da Tela IPS', pct: 75, val: '75%' },
+  { name: 'Idioma da Interface', val: 'Português (BR)' },
+  { name: 'Proporção de Tela', val: '4:3 Pixel Perfect' },
+  { name: 'Cartão TF-1 / TF-2', val: 'Auto-Detect ATIVO' },
+  { name: 'Emulador PSP (PPSSPP)', val: 'RK3326 Otimizado' },
+  { name: 'Mapeamento de Botões', val: 'Padrão Backup IMG' },
+  { name: 'Cheats & Quick Save', val: 'FN+A / FN+B / R1+START' },
+];
+
+let mode = 'systems';
+let tf2Present = true;
+let sysIdx = 0;
+let gameIdx = 5;
+let setIdx = 4;
+
+function activeSystems() {
+  return tf2Present ? SYSTEMS_BASE : SYSTEMS_BASE.filter(s => !s.isTf2);
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('modeSystems').classList.toggle('active', m === 'systems');
+  document.getElementById('modeList').classList.toggle('active', m === 'list');
+  document.getElementById('modeSettings').classList.toggle('active', m === 'settings');
+  render();
+}
+
+function toggleTF2() {
+  tf2Present = !tf2Present;
+  const b = document.getElementById('tf2Toggle');
+  b.textContent = tf2Present ? '● Cartão TF-2: INSERIDO' : '○ Cartão TF-2: REMOVIDO';
+  b.classList.toggle('tf2-on', tf2Present);
+  if (sysIdx >= activeSystems().length) sysIdx = 0;
+  toast(tf2Present ? 'TF-2 detectado em /dev/mmcblk1p1 → adicionado à lista!' : 'TF-2 removido → entrada removida do carousel.');
+  render();
+}
+
+function toast(msg) {
+  document.getElementById('toastMsg').textContent = msg;
+}
+
+function press(k) {
+  if (mode === 'systems') {
+    const list = activeSystems();
+    if (k === 'down' || k === 'right') sysIdx = (sysIdx + 1) % list.length;
+    if (k === 'up' || k === 'left') sysIdx = (sysIdx - 1 + list.length) % list.length;
+    if (k === 'a') setMode('list');
+  } else if (mode === 'list') {
+    if (k === 'down') gameIdx = (gameIdx + 1) % GAMES.length;
+    if (k === 'up') gameIdx = (gameIdx - 1 + GAMES.length) % GAMES.length;
+    if (k === 'b') setMode('systems');
+    if (k === 'x') { GAMES[gameIdx].fav = !GAMES[gameIdx].fav; toast((GAMES[gameIdx].fav ? '★ Favoritado: ' : 'Removido: ') + GAMES[gameIdx].name); }
+    if (k === 'a') toast('Iniciando ' + GAMES[gameIdx].name + ' (' + GAMES[gameIdx].plat + ')...');
+  } else if (mode === 'settings') {
+    if (k === 'down') setIdx = (setIdx + 1) % SETTINGS.length;
+    if (k === 'up') setIdx = (setIdx - 1 + SETTINGS.length) % SETTINGS.length;
+    if (k === 'right' && SETTINGS[setIdx].pct !== undefined) {
+      SETTINGS[setIdx].pct = Math.min(100, SETTINGS[setIdx].pct + 5);
+      SETTINGS[setIdx].val = SETTINGS[setIdx].pct + '%';
+    }
+    if (k === 'left' && SETTINGS[setIdx].pct !== undefined) {
+      SETTINGS[setIdx].pct = Math.max(0, SETTINGS[setIdx].pct - 5);
+      SETTINGS[setIdx].val = SETTINGS[setIdx].pct + '%';
+    }
+    if (k === 'b') setMode('systems');
+  }
+  render();
+}
+
+function render() {
+  const el = document.getElementById('screen');
+  if (mode === 'systems') {
+    const s = activeSystems()[sysIdx];
+    const pillClass = s.isTf2 ? 'ok' : (s.id === 'psp' ? 'cyan' : '');
+    el.innerHTML = `
+      <div class="streak"></div>
+      <div class="status-pill ${pillClass}">${s.badge}</div>
+      <div class="sys-view">
+        <div>
+          <div class="sys-meta">${s.meta}</div>
+          <div class="sys-title">${s.name}<span class="sub">${s.sub}</span></div>
+          <div class="enter-pill" onclick="setMode('list')"><span class="key">A</span>ENTER</div>
+        </div>
+        <div class="sys-desc">${s.desc}</div>
+        <div class="sys-art">
+          <div class="art-card">
+            <div class="art-icon">${s.icon}</div>
+            <div class="art-badge">${s.id.toUpperCase()} · 640×480</div>
+          </div>
+        </div>
+      </div>
+      <div class="helpbar">
+        <span class="h-item"><span class="h-key">D</span>ESCOLHER</span>
+        <span class="h-item"><span class="h-key">A</span>ABRIR</span>
+        <span class="h-item"><span class="h-key">S</span>CONFIG</span>
+        <span class="h-item" style="margin-left:auto;color:var(--gold)">${sysIdx + 1}/${activeSystems().length}</span>
+      </div>`;
+  } else if (mode === 'list') {
+    const g = GAMES[gameIdx];
+    el.innerHTML = `
+      <div class="list-header"><span>ARCADESHIFT · LISTA DE JOGOS</span><span style="color:var(--cyan);font-size:11px">${tf2Present ? 'TF-1 + TF-2' : 'TF-1 ONLY'}</span></div>
+      <div class="streak" style="top:38px;width:94%;left:3%"></div>
+      <div class="list-view">
+        <div class="gamelist">
+          ${GAMES.map((it, i) => `
+            <div class="game-item ${i === gameIdx ? 'selected' : ''}" onclick="gameIdx=${i};render()">
+              <span>${it.fav ? '★ ' : ''}${it.name}</span>
+              <span class="plat">${it.plat}</span>
+            </div>`).join('')}
+        </div>
+        <div class="preview-pane">
+          <div class="preview-box">
+            <div class="emoji">${g.icon}</div>
+            <div class="cover-title">${g.name}</div>
+            <div style="font-size:11px;color:var(--cyan);margin-top:4px">${g.plat} · ${g.year}</div>
+          </div>
+          <div class="preview-meta">${g.desc}</div>
+        </div>
+      </div>
+      <div class="helpbar">
+        <span class="h-item"><span class="h-key">D</span>DESCER</span>
+        <span class="h-item"><span class="h-key">A</span>JOGAR</span>
+        <span class="h-item"><span class="h-key">B</span>VOLTAR</span>
+        <span class="h-item"><span class="h-key">X</span>FAV</span>
+      </div>`;
+  } else {
+    el.innerHTML = `
+      <div class="list-header"><span>CONFIGURAÇÕES DO SISTEMA</span><span style="color:var(--gold);font-size:11px">R36S</span></div>
+      <div class="streak" style="top:38px;width:45%"></div>
+      <div class="settings-view">
+        ${SETTINGS.map((it, i) => `
+          <div class="setting-row ${i === setIdx ? 'selected' : ''}" onclick="setIdx=${i};render()">
+            <span>${it.name}</span>
+            ${it.pct !== undefined
+              ? `<div class="slider-wrap"><div class="bar"><div class="bar-fill" style="width:${it.pct}%"></div></div><span style="font-size:11px;color:var(--gold);min-width:30px;text-align:right">${it.val}</span></div>`
+              : `<span style="font-size:11px;color:${i === setIdx ? 'var(--gold)' : '#94a3b8'}">${it.val}</span>`}
+          </div>`).join('')}
+      </div>
+      <div class="helpbar">
+        <span class="h-item"><span class="h-key">D</span>NAVEGAR</span>
+        <span class="h-item"><span class="h-key">◄►</span>AJUSTAR</span>
+        <span class="h-item"><span class="h-key">B</span>VOLTAR</span>
+      </div>`;
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); press('down'); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); press('up'); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); press('left'); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); press('right'); }
+  if (e.key === 'Enter') press('a');
+  if (e.key === 'Escape') press('b');
+  if (e.key.toLowerCase() === 'f') press('x');
+});
+
+render();
+</script>
+</body>
+</html>

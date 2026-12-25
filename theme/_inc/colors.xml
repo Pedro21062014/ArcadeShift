@@ -1,0 +1,13 @@
+<theme>
+  <formatVersion>4</formatVersion>
+  <variables>
+    <bgColor>000000</bgColor>
+    <panelColor>0B1018D8</panelColor>
+    <accentGold>FBBF24</accentGold>
+    <accentCyan>22D3EE</accentCyan>
+    <accentCyanDim>0891B266</accentCyanDim>
+    <textPrimary>F8FAFC</textPrimary>
+    <textMuted>94A3B8</textMuted>
+    <helpBg>070C14E6</helpBg>
+  </variables>
+</theme>

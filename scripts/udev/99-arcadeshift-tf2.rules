@@ -1,0 +1,3 @@
+# ArcadeShift udev rule — auto-detect TF-2 microSD insertion/removal on R36S (RK3326)
+ACTION=="add", KERNEL=="mmcblk1p1|mmcblk1", RUN+="/opt/arcadeshift/scripts/tf2_autodect.sh"
+ACTION=="remove", KERNEL=="mmcblk1p1|mmcblk1", RUN+="/opt/arcadeshift/scripts/tf2_autodect.sh"

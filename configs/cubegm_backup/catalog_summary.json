@@ -1,0 +1,709 @@
+{
+  "total_games": 40818,
+  "platforms": {
+    "MAME": 28203,
+    "FC": 4763,
+    "SFC": 4273,
+    "GBA": 1875,
+    "MD": 672,
+    "PCE": 380,
+    "GB": 192,
+    "GBC": 149,
+    "SMS": 93,
+    "GG": 89,
+    "WSC": 61,
+    "NGPC": 39,
+    "PS": 20,
+    "ATARI": 9
+  },
+  "samples": {
+    "ATARI": [
+      {
+        "path": "ATARI/Frankenstein's Monster.A26",
+        "name": "Frankenstein's Monster"
+      },
+      {
+        "path": "ATARI/Journey - Escape.A26",
+        "name": "Journey-Escape"
+      },
+      {
+        "path": "ATARI/Outlaw - GunSlinger.A26",
+        "name": "Outlaw-GunSlinger"
+      },
+      {
+        "path": "ATARI/Pac-Man.A26",
+        "name": "Pac-Man"
+      },
+      {
+        "path": "ATARI/Pole Position.A26",
+        "name": "Pole Position"
+      },
+      {
+        "path": "ATARI/Porky's.A26",
+        "name": "Porky's"
+      },
+      {
+        "path": "ATARI/Seaquest.A26",
+        "name": "Seaquest"
+      },
+      {
+        "path": "ATARI/Shark Attack.A26",
+        "name": "Shark Attack"
+      },
+      {
+        "path": "ATARI/Tempest (Prototype).A26",
+        "name": "Tempest(Prototype)"
+      }
+    ],
+    "FC": [
+      {
+        "path": "FC/Mario Is Missing! (USA).zip",
+        "name": "Mario Is Missing"
+      },
+      {
+        "path": "FC/Super Mario Bros.zip",
+        "name": "Super Mario Bros"
+      },
+      {
+        "path": "FC/Super Mario Bros 2.zip",
+        "name": "Super Mario Bros 2"
+      },
+      {
+        "path": "FC/Super Mario Bros 3.zip",
+        "name": "Super Mario Bros 3"
+      },
+      {
+        "path": "FC/Super Mario 14.zip",
+        "name": "Super Mario 14"
+      },
+      {
+        "path": "FC/Adventure Island 4 (Chinese version).zip",
+        "name": "Adventure Island 4 (Chinese version)"
+      },
+      {
+        "path": "FC/Adventure Island 4.zip",
+        "name": "Adventure Island 4"
+      },
+      {
+        "path": "FC/Contra - Super Battle Soul.zip",
+        "name": "Contra - Super Battle Soul"
+      },
+      {
+        "path": "FC/Interstellar Contra.zip",
+        "name": "Interstellar Contra"
+      },
+      {
+        "path": "FC/Contra -30 life S gun.zip",
+        "name": "Contra -30 life S gun"
+      },
+      {
+        "path": "FC/Contra - Power.zip",
+        "name": "Contra - Power"
+      },
+      {
+        "path": "FC/Air Contra.zip",
+        "name": "Air Contra"
+      }
+    ],
+    "GB": [
+      {
+        "path": "GB/Rockman 1.zip",
+        "name": "Rockman 1"
+      },
+      {
+        "path": "GB/Rockman 2.zip",
+        "name": "Rockman 2"
+      },
+      {
+        "path": "GB/Rockman 3.zip",
+        "name": "Rockman 3"
+      },
+      {
+        "path": "GB/Rockman 4.zip",
+        "name": "Rockman 4"
+      },
+      {
+        "path": "GB/Dajingang - Classic Edition.zip",
+        "name": "Dajingang-Classic Edition"
+      },
+      {
+        "path": "GB/Galaxy Warrior.zip",
+        "name": "Galaxy Warrior"
+      },
+      {
+        "path": "GB/Galaxy Warrior 2.zip",
+        "name": "Galaxy Warrior 2"
+      },
+      {
+        "path": "GB/Star of Kabi - Scary Dreams 2.zip",
+        "name": "Star Of Kabi - Scary Dreams 2"
+      },
+      {
+        "path": "GB/Double dragon 1.zip",
+        "name": "Double Dragon 1"
+      },
+      {
+        "path": "GB/Double dragon 2.zip",
+        "name": "Double Dragon 2"
+      },
+      {
+        "path": "GB/Ninja Frog VS Double Dragon.zip",
+        "name": "Ninja Frog VS Double Dragon"
+      },
+      {
+        "path": "GB/Super King Kong.zip",
+        "name": "Super King Kong"
+      }
+    ],
+    "GBA": [
+      {
+        "path": "GBA/Teenage Mutant Ninja Turtle 1.zip",
+        "name": "Teenage Mutant Ninja Turtle 1"
+      },
+      {
+        "path": "GBA/Teenage Mutant Ninja Turtle 2.zip",
+        "name": "Teenage Mutant Ninja Turtle 2"
+      },
+      {
+        "path": "GBA/Yoshi s Island - Super Mario Advance 3.zip",
+        "name": "Yoshi s Island - Super Mario Advance 3"
+      },
+      {
+        "path": "GBA/Contra.zip",
+        "name": "Contra"
+      },
+      {
+        "path": "GBA/Mario vs. King Kong.zip",
+        "name": "Mario vs. King Kong"
+      },
+      {
+        "path": "GBA/Dragon Ball Adventure.zip",
+        "name": "Dragon Ball Adventure"
+      },
+      {
+        "path": "GBA/Castlevania - Moonlight.zip",
+        "name": "Castlevania - Moonlight"
+      },
+      {
+        "path": "GBA/Castlevania - White Nights.zip",
+        "name": "Castlevania - White Nights"
+      },
+      {
+        "path": "GBA/Castlevania - Xiaoyue.zip",
+        "name": "Castlevania - Xiaoyue"
+      },
+      {
+        "path": "GBA/24 hours of ghost house.zip",
+        "name": "24 hours of ghost house"
+      },
+      {
+        "path": "GBA/3D billiards killer.zip",
+        "name": "3D billiards killer"
+      },
+      {
+        "path": "GBA/Ace Air Combat A.zip",
+        "name": "Ace Air Combat A"
+      }
+    ],
+    "GBC": [
+      {
+        "path": "GBC/Super King Kong 1.zip",
+        "name": "Super King Kong 1"
+      },
+      {
+        "path": "GBC/Dragon Quest 1+2.zip",
+        "name": "Dragon Quest 1+2"
+      },
+      {
+        "path": "GBC/Dragon Quest 3.zip",
+        "name": "Dragon Quest 3"
+      },
+      {
+        "path": "GBC/Dragon Quest - Monster Wonderland.zip",
+        "name": "Dragon Quest - Monster Wonderland"
+      },
+      {
+        "path": "GBC/Dragon Quest - Monster Wonderland 2 - Il's Adventure.zip",
+        "name": "Dragon Quest - Monster Wonderland 2 - Il's Adventure"
+      },
+      {
+        "path": "GBC/Ranch boy 2.zip",
+        "name": "Ranch boy 2"
+      },
+      {
+        "path": "GBC/Ranch boy 3.zip",
+        "name": "Ranch boy 3"
+      },
+      {
+        "path": "GBC/Wario Continental 2.zip",
+        "name": "Wario Continental 2"
+      },
+      {
+        "path": "GBC/Wario Continental 3.zip",
+        "name": "Wario Continental 3"
+      },
+      {
+        "path": "GBC/The legend of Salda - the chapter of time and space.zip",
+        "name": "The legend of Zelda - the chapter of time and space"
+      },
+      {
+        "path": "GBC/The Legend of Salda - The Chapter of the Earth.zip",
+        "name": "The Legend of Zelda - The Chapter of the Earth"
+      },
+      {
+        "path": "GBC/Fingerwheel magic.zip",
+        "name": "Fingerwheel magic"
+      }
+    ],
+    "GG": [
+      {
+        "path": "GG/Adventures of Batman & Robin, The (JUE).zip",
+        "name": "Adventures of Batman & Robin, The (JUE)"
+      },
+      {
+        "path": "GG/Aladdin.zip",
+        "name": "Aladdin"
+      },
+      {
+        "path": "GG/Alien 3 (JUE).zip",
+        "name": "Alien 3 (JUE)"
+      },
+      {
+        "path": "GG/Alien Syndrome (JUE).zip",
+        "name": "Alien Syndrome (JUE)"
+      },
+      {
+        "path": "GG/Bartman Meets Radioactive Man (UE) [!].zip",
+        "name": "Bartman Meets Radioactive Man (UE)"
+      },
+      {
+        "path": "GG/Batman Forever (JUE).zip",
+        "name": "Batman Forever (JUE)"
+      },
+      {
+        "path": "GG/Batman Returns (JUE).zip",
+        "name": "Batman Returns (JUE)"
+      },
+      {
+        "path": "GG/Battletoads (UE).zip",
+        "name": "Battletoads (UE)"
+      },
+      {
+        "path": "GG/Bishoujo Senshi Sailor Moon.zip",
+        "name": "Bishoujo Senshi Sailor Moon"
+      },
+      {
+        "path": "GG/Bust-A-Move (UE) [!].zip",
+        "name": "Bust-A-Move (UE)"
+      },
+      {
+        "path": "GG/Captain America and the Avengers.zip",
+        "name": "Captain America and the Avengers"
+      },
+      {
+        "path": "GG/Crayon Shin Chan.zip",
+        "name": "Crayon Shin Chan"
+      }
+    ],
+    "MAME": [
+      {
+        "path": "MAME/kof97.fba",
+        "name": "KOF 97"
+      },
+      {
+        "path": "MAME/kof98.fba",
+        "name": "KOF 98"
+      },
+      {
+        "path": "MAME/kof99.fba",
+        "name": "KOF 99"
+      },
+      {
+        "path": "MAME/kof2000.fba",
+        "name": "KOF 2000"
+      },
+      {
+        "path": "MAME/kof2001.fba",
+        "name": "TheKingofFighters2001"
+      },
+      {
+        "path": "MAME/kof2002.fba",
+        "name": "TheKingofFighters2002"
+      },
+      {
+        "path": "MAME/kf2k2plb.fba",
+        "name": "TheKingofFighters2002Plus(bootlegset3)"
+      },
+      {
+        "path": "MAME/kof2003.fba",
+        "name": "TheKingofFighters2003"
+      },
+      {
+        "path": "MAME/kof94.fba",
+        "name": "KOF 94"
+      },
+      {
+        "path": "MAME/kof95.fba",
+        "name": "KOF 95"
+      },
+      {
+        "path": "MAME/kof96.fba",
+        "name": "KOF 96th Anniversary Edition"
+      },
+      {
+        "path": "MAME/orlegend.fba",
+        "name": "OrientalLegend-XiYoGiShiReZuang(V126)"
+      }
+    ],
+    "MD": [
+      {
+        "path": "MD/Island adventure.zip",
+        "name": "Island adventure"
+      },
+      {
+        "path": "MD/Mountain Island Adventure.zip",
+        "name": "Mountain Island Adventure"
+      },
+      {
+        "path": "MD/Contra Iron Corps.zip",
+        "name": "Contra Iron Corps"
+      },
+      {
+        "path": "MD/Flying bat 2.zip",
+        "name": "Flying bat 2"
+      },
+      {
+        "path": "MD/Destruction of the army's alien war.zip",
+        "name": "Destruction of the army's alien war"
+      },
+      {
+        "path": "MD/Destroyer.zip",
+        "name": "Destroyer"
+      },
+      {
+        "path": "MD/karate.zip",
+        "name": "karate"
+      },
+      {
+        "path": "MD/The descendant of the dragon - the legend of Bruce Lee.zip",
+        "name": "The descendant of the dragon - the legend of Bruce Lee"
+      },
+      {
+        "path": "MD/Devil buster.zip",
+        "name": "Devil buster"
+      },
+      {
+        "path": "MD/Cat and Mouse (Simpson Edition).zip",
+        "name": "Cat and Mouse (Simpson Edition)"
+      },
+      {
+        "path": "MD/Magic bubble.zip",
+        "name": "Magic bubble"
+      },
+      {
+        "path": "MD/Magic bubble 2.zip",
+        "name": "Magic bubble 2"
+      }
+    ],
+    "NGPC": [
+      {
+        "path": "NGPC/Metal Slug-1st Mission.zip",
+        "name": "Metal Slug-1st Mission"
+      },
+      {
+        "path": "NGPC/Metal Slug-2nd Mission.zip",
+        "name": "Metal Slug-2nd Mission"
+      },
+      {
+        "path": "NGPC/King of fighters R-1.zip",
+        "name": "King of fighters R-1"
+      },
+      {
+        "path": "NGPC/King of Fighters R-2.zip",
+        "name": "King of Fighters R-2"
+      },
+      {
+        "path": "NGPC/samurai shodown 1.zip",
+        "name": "samurai shodown 1"
+      },
+      {
+        "path": "NGPC/samurai shodown 2.zip",
+        "name": "samurai shodown 2"
+      },
+      {
+        "path": "NGPC/Fatal fury f-contact.zip",
+        "name": "Fatal fury f-contact"
+      },
+      {
+        "path": "NGPC/The Last blade.zip",
+        "name": "The Last blade"
+      },
+      {
+        "path": "NGPC/Sonic the Hedgehog-Pocket Adventure.zip",
+        "name": "Sonic the Hedgehog-Pocket Adventure"
+      },
+      {
+        "path": "NGPC/Evolution-Eternal Dungeons.zip",
+        "name": "Evolution-Eternal Dungeons"
+      },
+      {
+        "path": "NGPC/Rockman Battle & Fighters.zip",
+        "name": "Rockman Battle & Fighters"
+      },
+      {
+        "path": "NGPC/Puzzle Bobble Mini.zip",
+        "name": "Puzzle Bobble Mini"
+      }
+    ],
+    "PCE": [
+      {
+        "path": "PCE/Ninja Gaiden.zip",
+        "name": "Ninja Gaiden"
+      },
+      {
+        "path": "PCE/Street Fighter II.zip",
+        "name": "Street Fighter II"
+      },
+      {
+        "path": "PCE/Altered Beast.zip",
+        "name": "Altered Beast"
+      },
+      {
+        "path": "PCE/metal stoker (japan).zip",
+        "name": "Metal stoker"
+      },
+      {
+        "path": "PCE/Bloody wolf.zip",
+        "name": "Bloody wolf"
+      },
+      {
+        "path": "PCE/Bari Bari Densetsu.zip",
+        "name": "Bari Bari Densetsu"
+      },
+      {
+        "path": "PCE/Batman.zip",
+        "name": "Batman"
+      },
+      {
+        "path": "PCE/Shinobi.zip",
+        "name": "Shinobi"
+      },
+      {
+        "path": "PCE/Die hard.zip",
+        "name": "Die hard"
+      },
+      {
+        "path": "PCE/Cyber combat police.zip",
+        "name": "Cyber combat police"
+      },
+      {
+        "path": "PCE/After Burner II.zip",
+        "name": "After Burner II"
+      },
+      {
+        "path": "PCE/Tonma-Legend of hero.zip",
+        "name": "Tonma-Legend of hero"
+      }
+    ],
+    "PS": [
+      {
+        "path": "PS/tekken3.img",
+        "name": "Tekken 3"
+      },
+      {
+        "path": "PS/Crash Bandicoot 3.img",
+        "name": "Crash Bandicoot 3"
+      },
+      {
+        "path": "PS/San GoKu Shi II Haou no Tairiku.img",
+        "name": "San GoKu Shi II Haou no Tairiku"
+      },
+      {
+        "path": "PS/Gekido - Urban Fighters.iso",
+        "name": "Aikido City Fighter"
+      },
+      {
+        "path": "PS/Kamen Rider Agito.pbp",
+        "name": "Kamen Rider Agito"
+      },
+      {
+        "path": "PS/Mortal Kombat 4.pbp",
+        "name": "Mortal Kombat 4"
+      },
+      {
+        "path": "PS/Gundam Battle Assault.iso",
+        "name": "Gundam Battle Assault"
+      },
+      {
+        "path": "PS/Bloody Roar.pbp",
+        "name": "Bloody Roar"
+      },
+      {
+        "path": "PS/Ridge Racer.iso",
+        "name": "Ridge Racer"
+      },
+      {
+        "path": "PS/American Pool.PBP",
+        "name": "American Pool"
+      },
+      {
+        "path": "PS/tekken3.img",
+        "name": "Tekken"
+      },
+      {
+        "path": "PS/Crash Bandicoot 3.img",
+        "name": "Crash Bandicoot 1"
+      }
+    ],
+    "SFC": [
+      {
+        "path": "SFC/Super Mario World (USA).zip",
+        "name": "Super Mario World (USA)"
+      },
+      {
+        "path": "SFC/F-ZERO.zip",
+        "name": "F-ZERO"
+      },
+      {
+        "path": "SFC/SUPER GHOUL'S GHOSTS.zip",
+        "name": "SUPER GHOUL'S GHOSTS"
+      },
+      {
+        "path": "SFC/THE LEGEND OF ZELDA.zip",
+        "name": "THE LEGEND OF ZELDA"
+      },
+      {
+        "path": "SFC/Street Fighers2 Turbo.zip",
+        "name": "Street Fighers2 Turbo"
+      },
+      {
+        "path": "SFC/MEGAMAN X.zip",
+        "name": "MEGAMAN X"
+      },
+      {
+        "path": "SFC/SUPER CASTLEUANIA 4.zip",
+        "name": "SUPER CASTLEUANIA 4"
+      },
+      {
+        "path": "SFC/Super Punch-Out.zip",
+        "name": "Super Punch-Out"
+      },
+      {
+        "path": "SFC/2020 Super Baseball (USA).zip",
+        "name": "2020 Super Baseball (USA)"
+      },
+      {
+        "path": "SFC/3-jigen Kakutou Ballz (Japan).zip",
+        "name": "3-jigen Kakutou Ballz (Japan)"
+      },
+      {
+        "path": "SFC/3 Ninjas Kick Back (USA).zip",
+        "name": "3 Ninjas Kick Back (USA)"
+      },
+      {
+        "path": "SFC/3x3 Eyes - Seima Kourinden (Japan).zip",
+        "name": "3x3 Eyes - Seima Kourinden (Japan)"
+      }
+    ],
+    "SMS": [
+      {
+        "path": "SMS/Asur.zip",
+        "name": "Asur"
+      },
+      {
+        "path": "SMS/Bond 2-Code name Rob Carter.zip",
+        "name": "Bond 2-Code name Rob Carter"
+      },
+      {
+        "path": "SMS/Violent motorcycle (Europe and America).zip",
+        "name": "Violent motorcycle (Europe and America)"
+      },
+      {
+        "path": "SMS/The Fist of the Big Dipper.zip",
+        "name": "The Fist of the Big Dipper"
+      },
+      {
+        "path": "SMS/Batman returns.zip",
+        "name": "Batman returns"
+      },
+      {
+        "path": "SMS/Shape-shiting hero Hulk.zip",
+        "name": "Shape-shiting hero Hulk"
+      },
+      {
+        "path": "SMS/Prince of Persia.zip",
+        "name": "Prince of Persia"
+      },
+      {
+        "path": "SMS/Rainbow Island (Europe and America).zip",
+        "name": "Rainbow Island (Europe and America)"
+      },
+      {
+        "path": "SMS/Super tolerance.zip",
+        "name": "Super tolerance"
+      },
+      {
+        "path": "SMS/Superman (Europe and America).zip",
+        "name": "Superman (Europe and America)"
+      },
+      {
+        "path": "SMS/Jackie Chan Club (Europe and America).zip",
+        "name": "Jackie Chan Club (Europe and America)"
+      },
+      {
+        "path": "SMS/Pac-man.zip",
+        "name": "Pac-man"
+      }
+    ],
+    "WSC": [
+      {
+        "path": "WSC/Final Fantasy.zip",
+        "name": "Final Fantasy"
+      },
+      {
+        "path": "WSC/Final Fantasy II.zip",
+        "name": "Final Fantasy II"
+      },
+      {
+        "path": "WSC/Final Fantasy 4.zip",
+        "name": "Final Fantasy 4"
+      },
+      {
+        "path": "WSC/Golden Axe.zip",
+        "name": "Golden Axe"
+      },
+      {
+        "path": "WSC/Dragonball.zip",
+        "name": "Dragonball"
+      },
+      {
+        "path": "WSC/Naruto.zip",
+        "name": "Naruto"
+      },
+      {
+        "path": "WSC/Rockman EXE N1 Battle.zip",
+        "name": "Rockman EXE N1 Battle"
+      },
+      {
+        "path": "WSC/Rockman EXE WS.zip",
+        "name": "Rockman EXE WS"
+      },
+      {
+        "path": "WSC/Hanjyuku hero.zip",
+        "name": "Hanjyuku hero"
+      },
+      {
+        "path": "WSC/Inu Yasha Fuu'un Emaki.zip",
+        "name": "Inu Yasha Fuu'un Emaki"
+      },
+      {
+        "path": "WSC/Inu Yasha.zip",
+        "name": "Inu Yasha"
+      },
+      {
+        "path": "WSC/One Piece-Grand Battle Swan Colloseum.zip",
+        "name": "One Piece-Grand Battle Swan Colloseum"
+      }
+    ]
+  }
+}

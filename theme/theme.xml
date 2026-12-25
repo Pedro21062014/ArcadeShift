@@ -1,0 +1,155 @@
+<!--
+  ArcadeShift Theme for R36S (640x480 4:3 IPS)
+  Compatible with ArkOS / dArkOS / EmulationStation-fcamod
+  Visual language reverse-engineered from Backup R36S.img (cubegm UI_Res.cpd)
+  with vertical scrolling image previews, TF-2 auto-mount slot, PSP, and expanded settings.
+-->
+<theme>
+  <formatVersion>4</formatVersion>
+  <include>./_inc/colors.xml</include>
+
+  <!-- System Carousel View -->
+  <view name="system">
+    <image name="background" extra="true">
+      <pos>0 0</pos>
+      <size>1 1</size>
+      <path>./_inc/assets/allgames.png</path>
+      <zIndex>1</zIndex>
+    </image>
+
+    <image name="top_gold_streak" extra="true">
+      <pos>0.03 0.085</pos>
+      <size>0.46 0.008</size>
+      <color>${accentGold}</color>
+      <zIndex>5</zIndex>
+    </image>
+
+    <carousel name="systemcarousel">
+      <type>vertical</type>
+      <pos>0.04 0.14</pos>
+      <size>0.52 0.72</size>
+      <logoScale>1.15</logoScale>
+      <logoSize>0.44 0.16</logoSize>
+      <color>00000000</color>
+      <maxLogoCount>3</maxLogoCount>
+      <zIndex>10</zIndex>
+    </carousel>
+
+    <text name="systemInfo">
+      <pos>0.045 0.79</pos>
+      <size>0.45 0.07</size>
+      <backgroundColor>00000000</backgroundColor>
+      <color>${textMuted}</color>
+      <fontSize>0.030</fontSize>
+      <alignment>left</alignment>
+      <zIndex>12</zIndex>
+    </text>
+
+    <helpsystem name="help">
+      <pos>0.03 0.925</pos>
+      <textColor>${textPrimary}</textColor>
+      <iconColor>${accentCyan}</iconColor>
+      <fontSize>0.026</fontSize>
+    </helpsystem>
+  </view>
+
+  <!-- Basic & Detailed Vertical-Scroll Game List with Large Image Preview -->
+  <view name="basic, detailed, video">
+    <image name="background" extra="true">
+      <pos>0 0</pos>
+      <size>1 1</size>
+      <color>${bgColor}</color>
+      <zIndex>1</zIndex>
+    </image>
+
+    <image name="top_gold_streak" extra="true">
+      <pos>0.03 0.095</pos>
+      <size>0.94 0.006</size>
+      <color>${accentGold}</color>
+      <zIndex>5</zIndex>
+    </image>
+
+    <text name="logoText">
+      <pos>0.04 0.025</pos>
+      <size>0.60 0.06</size>
+      <color>${textPrimary}</color>
+      <fontSize>0.048</fontSize>
+      <alignment>left</alignment>
+      <forceUppercase>1</forceUppercase>
+      <zIndex>10</zIndex>
+    </text>
+
+    <!-- Vertical scrolling game list on left -->
+    <textlist name="gamelist">
+      <pos>0.03 0.13</pos>
+      <size>0.45 0.74</size>
+      <selectorColor>${accentCyanDim}</selectorColor>
+      <selectedColor>${textPrimary}</selectedColor>
+      <primaryColor>CBD5E1</primaryColor>
+      <secondaryColor>${accentGold}</secondaryColor>
+      <fontSize>0.033</fontSize>
+      <alignment>left</alignment>
+      <horizontalMargin>0.015</horizontalMargin>
+      <lineSpacing>1.35</lineSpacing>
+      <scrollSound>./_inc/sounds/scroll.wav</scrollSound>
+      <zIndex>12</zIndex>
+    </textlist>
+
+    <!-- Large screenshot / boxart preview on right (updates as user scrolls down) -->
+    <image name="md_image">
+      <origin>0.5 0.5</origin>
+      <pos>0.735 0.40</pos>
+      <maxSize>0.45 0.48</maxSize>
+      <zIndex>14</zIndex>
+    </image>
+
+    <video name="md_video">
+      <origin>0.5 0.5</origin>
+      <pos>0.735 0.40</pos>
+      <maxSize>0.45 0.48</maxSize>
+      <delay>0.6</delay>
+      <showSnapshotNoVideo>true</showSnapshotNoVideo>
+      <showSnapshotDelay>false</showSnapshotDelay>
+      <zIndex>15</zIndex>
+    </video>
+
+    <text name="md_description">
+      <pos>0.51 0.67</pos>
+      <size>0.45 0.18</size>
+      <color>${textMuted}</color>
+      <fontSize>0.025</fontSize>
+      <lineSpacing>1.2</lineSpacing>
+      <zIndex>14</zIndex>
+    </text>
+
+    <text name="md_lbl_releasedate">
+      <pos>0.51 0.855</pos>
+      <size>0.12 0.035</size>
+      <color>${accentGold}</color>
+      <fontSize>0.022</fontSize>
+      <zIndex>14</zIndex>
+    </text>
+    <datetime name="md_releasedate">
+      <pos>0.62 0.855</pos>
+      <size>0.16 0.035</size>
+      <color>${textPrimary}</color>
+      <fontSize>0.022</fontSize>
+      <zIndex>14</zIndex>
+    </datetime>
+
+    <text name="md_lbl_favorite">
+      <pos>0.80 0.855</pos>
+      <size>0.16 0.035</size>
+      <color>${accentCyan}</color>
+      <fontSize>0.022</fontSize>
+      <zIndex>14</zIndex>
+    </text>
+
+    <helpsystem name="help">
+      <pos>0.03 0.925</pos>
+      <textColor>${textPrimary}</textColor>
+      <iconColor>${accentCyan}</iconColor>
+      <fontSize>0.025</fontSize>
+    </helpsystem>
+  </view>
+</theme>

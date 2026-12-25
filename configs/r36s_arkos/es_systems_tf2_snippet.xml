@@ -1,0 +1,10 @@
+<!-- Template entry injected dynamically by scripts/tf2_inject_es.py when TF-2 card is present -->
+<system>
+  <name>tf2</name>
+  <fullname>TF-2 Games Card</fullname>
+  <path>/roms2</path>
+  <extension>.zip .7z .fba .nes .sfc .smc .gba .gbc .gb .md .bin .gen .sms .gg .pce .ngp .ngc .ws .wsc .a26 .a52 .a78 .iso .cso .pbp .chd .cue .m3u</extension>
+  <command>/opt/arcadeshift/scripts/launch_tf2_rom.sh %ROM%</command>
+  <platform>all</platform>
+  <theme>tf2</theme>
+</system>

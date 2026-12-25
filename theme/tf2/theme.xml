@@ -1,0 +1,26 @@
+<theme>
+  <formatVersion>4</formatVersion>
+  <include>./../theme.xml</include>
+
+  <view name="system">
+    <image name="background" extra="true">
+      <path>./../_inc/assets/tf2.png</path>
+    </image>
+    <text name="tf2_meta" extra="true">
+      <text>AUTO-DETECT · CARTÃO EXTERNO TF-2 (ROMS)</text>
+      <pos>0.04 0.11</pos>
+      <size>0.58 0.04</size>
+      <color>22D3EE</color>
+      <fontSize>0.026</fontSize>
+      <zIndex>12</zIndex>
+    </text>
+    <text name="tf2_note" extra="true">
+      <text>Cartão TF-2 montado automaticamente em /roms2 e listado como novo emulador.</text>
+      <pos>0.04 0.82</pos>
+      <size>0.50 0.07</size>
+      <color>94A3B8</color>
+      <fontSize>0.022</fontSize>
+      <zIndex>12</zIndex>
+    </text>
+  </view>
+</theme>

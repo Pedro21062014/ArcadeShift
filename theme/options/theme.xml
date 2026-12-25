@@ -1,0 +1,18 @@
+<theme>
+  <formatVersion>4</formatVersion>
+  <include>./../theme.xml</include>
+
+  <view name="system">
+    <image name="background" extra="true">
+      <path>./../_inc/assets/settings.png</path>
+    </image>
+    <text name="options_meta" extra="true">
+      <text>SISTEMA · ÁUDIO · BRILHO · CONTROLES · TF1/TF2 · PSP</text>
+      <pos>0.04 0.11</pos>
+      <size>0.62 0.04</size>
+      <color>FBBF24</color>
+      <fontSize>0.026</fontSize>
+      <zIndex>12</zIndex>
+    </text>
+  </view>
+</theme>
