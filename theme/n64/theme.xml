@@ -1,0 +1,26 @@
+<theme>
+  <formatVersion>4</formatVersion>
+  <include>./../theme.xml</include>
+
+  <view name="system">
+    <image name="background" extra="true">
+      <path>./../_inc/assets/N64_FINAL.png</path>
+    </image>
+    <text name="n64_meta" extra="true">
+      <text>1996 · 64-bit Console · Mupen64Plus Standalone</text>
+      <pos>0.04 0.14</pos>
+      <size>0.58 0.04</size>
+      <color>CBD5E1</color>
+      <fontSize>0.026</fontSize>
+      <zIndex>12</zIndex>
+    </text>
+    <text name="n64_note" extra="true">
+      <text>Otimizado para RK3326 (Rice · Glide64mk2 · Analógico Direito = Botões C)</text>
+      <pos>0.04 0.80</pos>
+      <size>0.52 0.07</size>
+      <color>94A3B8</color>
+      <fontSize>0.022</fontSize>
+      <zIndex>12</zIndex>
+    </text>
+  </view>
+</theme>

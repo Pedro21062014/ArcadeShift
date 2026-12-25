@@ -24,6 +24,8 @@ PLATFORM_MAP = {
     "WSC": "wonderswancolor",
     "NGPC": "ngpc",
     "PS": "psx",
+    "PSP": "psp",
+    "N64": "n64",
     "ATARI": "atari2600",
 }
 
