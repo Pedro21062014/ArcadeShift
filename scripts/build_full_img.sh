@@ -21,9 +21,11 @@ fi
 echo "=== Copying backup image to $OUT_IMG (original stays untouched) ==="
 cp "$SRC_IMG" "$OUT_IMG"
 
-echo "=== Injecting ArcadeShift theme, scripts & configs into $OUT_IMG ==="
+echo "=== Adding PSP and N64 emulator folders + ArcadeShift package (preserving all original files and games) ==="
+MTOOLS_SKIP_CHECK=1 mmd -i "$OUT_IMG" ::/PSP 2>/dev/null || true
+MTOOLS_SKIP_CHECK=1 mmd -i "$OUT_IMG" ::/N64 2>/dev/null || true
 MTOOLS_SKIP_CHECK=1 mmd -i "$OUT_IMG" ::/ArcadeShift 2>/dev/null || true
-MTOOLS_SKIP_CHECK=1 mcopy -i "$OUT_IMG" -s "$REPO_DIR/theme" "$REPO_DIR/scripts" "$REPO_DIR/configs" "$REPO_DIR/README.md" ::/ArcadeShift/
+MTOOLS_SKIP_CHECK=1 mcopy -o -i "$OUT_IMG" -s "$REPO_DIR/theme" "$REPO_DIR/scripts" "$REPO_DIR/configs" "$REPO_DIR/README.md" ::/ArcadeShift/
 
 echo "=== Done! $OUT_IMG ready for deploy ==="
 ls -lh "$OUT_IMG"
